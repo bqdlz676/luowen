@@ -6,7 +6,7 @@
 
 ## 边界
 
-- `engine/` 只做纯计算：断行、避头尾、标点挤压、两端对齐、竖排、分页、字数统计、翻页曲线与折叠几何。
+- `engine/` 只做纯计算：断行、避头尾、标点挤压、两端对齐、分页、字数统计、翻页曲线与折叠几何。
 - `engine/` 不引用 `android.*`、`androidx.*`，不碰文件系统与全局状态；输入输出全部由参数传入。
 - 后续的新 Android 应用作为独立模块（`app/`）出现，只依赖 `engine/` 的公开 API，重新设计阅读界面与交互，不沿用旧 UI。
 
@@ -17,8 +17,6 @@
 - `io.legado.app.core.text.layout.linebreak`：断行候选、断行规则、行宽与字形度量输入。
 - `io.legado.app.core.text.layout.justify`：对齐、缩进、混排间距。
 - `io.legado.app.core.text.layout.paginate`：行级分页、绑定行、超页行、页映射。
-- `io.legado.app.core.text.layout.vertical`：竖排布局、注音定位、竖排度量。
-- `io.legado.app.core.verticaltext`：竖排分栏、列流、字形转向与竖排标点。
 - `io.legado.app.core.paginate`：块级分页、流式分页、测量与翻页计划。
 - `io.legado.app.core.textmetrics`：计数、适配规划、阅读速度与 ETA。
 - `io.legado.app.core.pageflip`：翻页缓动、折叠拓扑、落定。

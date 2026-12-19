@@ -10,8 +10,6 @@
   - `text/layout/linebreak/` — 断行（含悬挂标点策略与字宽度量接口）
   - `text/layout/justify/` — 两端对齐、缩进、混排间距
   - `text/layout/paginate/` — 按行高分页（含跨页绑定行、超页行处理）
-  - `text/layout/vertical/` — 竖排布局
-  - `verticaltext/` — 竖排分栏、列宽与标点旋转
   - `paginate/` — 块级分页、流式分页、文本测量、翻页
   - `textmetrics/` — 字数统计、适配估计、阅读速度与剩余时间
   - `pageflip/`、`pagefold/` — 翻页曲线、折叠几何、落定居中与弹簧参数
