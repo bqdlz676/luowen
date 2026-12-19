@@ -130,12 +130,12 @@ class TextMeasureTest {
     @Test
     fun `极端长串折行行数与宽度自洽`() {
         // 红点：长串折行累积误差，末行宽度越界或行数错位。
-        // 500 个半角 a，半角宽 8，可用宽 80：每行 10 个，恰 50 行。
+        // 500 个半角 a，半角宽 8，可用宽 80：每行 10 个，恰 50 行；行高 24，总高 50×24=1200。
         val result = measure("a".repeat(500), metrics(availWidth = 80.0))
         val measured = result as MeasureResult.Measured
         assertEquals(50, measured.lineCount)
         measured.lineWidths.forEach { assertTrue(it <= 80.0 + 1e-9) }
-        assertEquals(400.0, measured.pixelHeight, 1e-9)
+        assertEquals(1200.0, measured.pixelHeight, 1e-9)
     }
 
     @Test

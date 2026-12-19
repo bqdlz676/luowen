@@ -72,15 +72,15 @@ object FlowPlanner {
                     val lineHeight = block.pixelHeight / block.lineCount
                     val fitLines = ((availHeight - pageHeight) / lineHeight).toInt()
                     if (fitLines <= 0) break
-                    val fit = block.copy(lineCount = fitLines, pixelHeight = fitLines * lineHeight)
+                    val takeLines = fitLines.coerceAtMost(block.lineCount - 1) // 至少留一行给下一页，避免空余量死循环
+                    val fit = block.copy(lineCount = takeLines, pixelHeight = takeLines * lineHeight)
                     val rest = block.copy(
-                        lineCount = block.lineCount - fitLines,
+                        lineCount = block.lineCount - takeLines,
                         pixelHeight = block.pixelHeight - fit.pixelHeight,
                     )
                     page += fit
                     pageHeight += fit.pixelHeight
-                    work[i] = rest
-                    i += 1
+                    work[i] = rest // 余量留在原位，下一页继续按行切分
                     break
                 } else {
                     break

@@ -22,6 +22,8 @@ object HangingPunct {
             count++
             i += charCount(cp) // 按码点宽度推进，代理对整体跨过，不拆成两个字符位
         }
+        // 标点串一直延伸到段末时，后面没有需要另起行的正文，直接留在本行即可，不计悬挂。
+        if (i >= n) return 0
         return count
     }
 
